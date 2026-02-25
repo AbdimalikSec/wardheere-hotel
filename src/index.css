@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 30% 5%;
+    --foreground: 40 10% 97%;
+    --card: 220 30% 8%;
+    --card-foreground: 40 10% 97%;
+    --popover: 220 30% 8%;
+    --popover-foreground: 40 10% 97%;
+    --primary: 42 60% 55%;
+    --primary-foreground: 220 30% 5%;
+    --secondary: 40 15% 92%;
+    --secondary-foreground: 220 30% 5%;
+    --muted: 220 20% 15%;
+    --muted-foreground: 40 10% 70%;
+    --accent: 42 60% 55%;
+    --accent-foreground: 220 30% 5%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 10% 25%;
+    --input: 220 20% 15%;
+    --ring: 42 60% 55%;
+    --radius: 1.125rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+  
+  body {
+    @apply bg-[#0B0F17] text-[#F7F7F5] antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .heading-display {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+  }
+  
+  .text-micro {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+  
+  .info-card {
+    background: rgba(11, 15, 23, 0.78);
+    border-radius: 18px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+  }
+  
+  .hairline {
+    height: 1px;
+    background: rgba(247, 247, 245, 0.35);
+  }
+  
+  .grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  
+  .section-pinned {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh; /* Use dynamic viewport height for mobile */
+    position: relative;
+    overflow: hidden;
+  }
+  
+  @supports not (height: 100dvh) {
+    .section-pinned {
+      height: 100vh;
+    }
+  }
+  
+  .bg-full {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 15, 23, 0.25), rgba(11, 15, 23, 0.55));
+  }
+  
+  .btn-gold {
+    background: #D4A14C;
+    color: #0B0F17;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 14px 28px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-gold:hover {
+    background: #E5B25D;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212, 161, 76, 0.3);
+  }
+  
+  .nav-link {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(247, 247, 245, 0.75);
+    transition: color 0.3s ease;
+  }
+  
+  .nav-link:hover {
+    color: #D4A14C;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
